@@ -1,51 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
- xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-  <groupId>org.nlp4j</groupId>
-  <artifactId>nlp4j-dictionary-ja-unidic</artifactId>
-  <version>0.1.0.0</version>
-  <name>NLP4J Japanese Dictionary - UniDic CWJ</name>
-  <description>UniDic CWJ 3.1.1 resource loader for Java with OpenNLP examples</description>
-  <url>https://nlp4j.org/</url>
-  <licenses>
-    <license><name>Apache License 2.0 (code)</name><url>https://www.apache.org/licenses/LICENSE-2.0</url></license>
-  </licenses>
-  <properties>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.release>21</maven.compiler.release>
-    <opennlp.version>3.0.1</opennlp.version>
-  </properties>
-  <dependencies>
-    <dependency>
-      <groupId>org.apache.opennlp</groupId><artifactId>opennlp-runtime</artifactId>
-      <version>${opennlp.version}</version><scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId>
-      <version>5.11.4</version><scope>test</scope>
-    </dependency>
-  </dependencies>
-  <build>
-    <resources>
-      <resource><directory>.</directory><targetPath>META-INF</targetPath>
-        <includes><include>LICENSE</include><include>NOTICE</include></includes>
-      </resource>
-    </resources>
-    <plugins>
-      <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
-      <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version></plugin>
-      <plugin><artifactId>maven-jar-plugin</artifactId><version>3.4.2</version>
-        <configuration><archive><manifest><mainClass>nlp4j.dictionary.ja.unidic.UnidicCli</mainClass></manifest></archive></configuration>
-      </plugin>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.nlp4j</groupId>
+		<artifactId>nlp4j</artifactId>
+		<version>1.4.0.0</version>
+		<relativePath />
+	</parent>
+	<artifactId>nlp4j-dictionary-ja-unidic</artifactId>
+	<version>0.2.0.0</version>
+	<name>NLP4J Japanese Dictionary - UniDic CWJ</name>
+	<description>UniDic CWJ 3.1.1 resource loader for Java with OpenNLP examples</description>
+	<url>https://nlp4j.org/</url>
+	<licenses>
+		<license>
+			<name>Apache License 2.0 (code)</name>
+			<url>https://www.apache.org/licenses/LICENSE-2.0</url>
+		</license>
+	</licenses>
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<maven.compiler.release>21</maven.compiler.release>
+		<opennlp.version>3.0.1</opennlp.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.apache.opennlp</groupId>
+			<artifactId>opennlp-runtime</artifactId>
+			<version>${opennlp.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<version>5.11.4</version>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+	<build>
+		<resources>
+			<resource>
+				<directory>.</directory>
+				<targetPath>META-INF</targetPath>
+				<includes>
+					<include>LICENSE</include>
+					<include>NOTICE</include>
+				</includes>
+			</resource>
+		</resources>
+		<plugins>
+			<plugin>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.13.0</version>
+			</plugin>
+			<plugin>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.5.2</version>
+			</plugin>
+			<plugin>
+				<artifactId>maven-jar-plugin</artifactId>
+				<version>3.4.2</version>
+				<configuration>
+					<archive>
+						<manifest>
+							<mainClass>nlp4j.dictionary.ja.unidic.UnidicCli</mainClass>
+						</manifest>
+					</archive>
+				</configuration>
+			</plugin>
 
-      <plugin>
-        <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.5.0</version>
-        <configuration>
-          <classpathScope>test</classpathScope>
-          <mainClass>nlp4j.dictionary.ja.unidic.OpenNlpUniDicExample</mainClass>
-        </configuration>
-      </plugin>
-    </plugins>
-  </build>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>exec-maven-plugin</artifactId>
+				<version>3.5.0</version>
+				<configuration>
+					<classpathScope>test</classpathScope>
+					<mainClass>nlp4j.dictionary.ja.unidic.OpenNlpUniDicExample</mainClass>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
 </project>
