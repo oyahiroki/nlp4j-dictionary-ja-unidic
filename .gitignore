@@ -1,0 +1,10 @@
+/target/
+/dictionary/
+/data/
+*.zip
+.settings/
+.classpath
+.project
+.idea/
+*.iml
+/.unidic-*/

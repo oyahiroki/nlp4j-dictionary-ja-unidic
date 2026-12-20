@@ -1,0 +1,10 @@
+NLP4J Japanese dictionary adapter for UniDic
+Code under the Apache License 2.0.
+The resource API and extraction logic are adapted from
+org.nlp4j:nlp4j-dictionary-ja-ipadic:0.1.0.2, Copyright (C) 2026 Hiroki OYA.
+Changes include versioned installation, UTF-8 and binary matrix expansion.
+No UniDic files are distributed inside this JAR.
+UniDic CWJ 3.1.1 is distributed separately by its respective copyright holders.
+Source: https://clrd.ninjal.ac.jp/unidic_archive/cwj/3.1.1/
+The installer retains AUTHORS, BSD, COPYING and the original README.
+It expands matrix.bin and blanks one empty-surface CSV record for OpenNLP.
