@@ -115,4 +115,60 @@ public final class Unidic {
 	public static <T> T load(DictionaryLoader<T> loader) throws IOException {
 		return loader.load(requireInstalled(), StandardCharsets.UTF_8);
 	}
+
+    /**
+     * Load an isolated lexicon. The loader must read eagerly, treat files as read-only
+     * and release file handles before returning. The prepared cache remains unchanged.
+     */
+    public static <T> T load(DictionaryLoader<T> loader, UnidicUserDictionary user) throws IOException {
+        return loadWithUser(requireInstalled(), loader, user);
+    }
+
+    static <T> T loadWithUser(Path source, DictionaryLoader<T> loader, UnidicUserDictionary user)
+            throws IOException {
+        if (user.size() == 0) return loader.load(source, StandardCharsets.UTF_8);
+        try (var work = new LexiconDirectory(source)) {
+            for (String name : dictionaryFiles()) {
+                Path target = work.dir.resolve(name);
+                Path original = source.resolve(name);
+                try {
+                    Files.createLink(target, original);
+                } catch (UnsupportedOperationException | IOException ex) {
+                    Files.copy(original, target);
+                }
+            }
+            user.writeCsv(work.dir.resolve("user.csv"));
+            return loader.load(work.dir, StandardCharsets.UTF_8);
+        }
+    }
+
+    private static final class LexiconDirectory implements AutoCloseable {
+        private final Path dir;
+
+        LexiconDirectory(Path source) throws IOException {
+            Path temp;
+            try {
+                temp = Files.createTempDirectory(source.getParent(), ".unidic-user-");
+            } catch (IOException ex) {
+                temp = Files.createTempDirectory("nlp4j-user-");
+            }
+            dir = temp;
+        }
+
+        public void close() throws IOException {
+            IOException failure = null;
+            try (var files = Files.list(dir)) {
+                for (Path file : files.toList()) {
+                    try {
+                        Files.deleteIfExists(file);
+                    } catch (IOException e) {
+                        if (failure == null) failure = e;
+                        else failure.addSuppressed(e);
+                    }
+                }
+            }
+            if (failure != null) throw failure;
+            Files.delete(dir);
+        }
+    }
 }
